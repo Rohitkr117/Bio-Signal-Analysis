@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cortana — An AI voice assistant that identifies family members by their voice and manages reminders on their personal Google Calendars.">
+    <title>Cortana — Voice-Activated Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <a href="/" class="navbar-brand">
+        <span class="logo-circle">🎙</span>
+        Cortana
+    </a>
+    <ul class="navbar-nav">
+        <li><a href="/" class="active" id="nav-home">Home</a></li>
+        <li><a href="/register" id="nav-register">Register</a></li>
+        <li><a href="/assistant" id="nav-assistant">Assistant</a></li>
+        <li><a href="/analysis" id="nav-analysis">Analysis</a></li>
+    </ul>
+</nav>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-orb">🎙</div>
+            <h1>Hey, Cortana</h1>
+            <p class="subtitle">
+                A voice-activated assistant that recognizes who's speaking and manages 
+                personal reminders — powered by 4 speaker identification algorithms.
+            </p>
+            <div class="hero-actions">
+                <a href="/register" class="btn btn-primary btn-lg" id="hero-register-btn">
+                    🎤 Register Voice
+                </a>
+                <a href="/assistant" class="btn btn-secondary btn-lg" id="hero-assistant-btn">
+                    ▶ Start Assistant
+                </a>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="card-grid">
+            <div class="card" id="feature-speaker-id">
+                <div class="card-icon blue">🧠</div>
+                <h3>Speaker Identification</h3>
+                <p>
+                    Distinguishes between different speakers using 4 algorithms: 
+                    MFCC + GMM, MFCC + SVM, ECAPA-TDNN, and d-vector embeddings. 
+                    Compare their accuracy and speed in real-time.
+                </p>
+            </div>
+            <div class="card" id="feature-calendar">
+                <div class="card-icon purple">📅</div>
+                <h3>Personal Reminders</h3>
+                <p>
+                    Each family member's voice is linked to their Google Calendar. 
+                    When you set a reminder, it appears only on your phone — 
+                    not anyone else's.
+                </p>
+            </div>
+            <div class="card" id="feature-analysis">
+                <div class="card-icon cyan">📊</div>
+                <h3>Comparative Analysis</h3>
+                <p>
+                    See how each algorithm performs side-by-side. View confidence 
+                    scores, processing times, and accuracy metrics across all 
+                    speaker interactions.
+                </p>
+            </div>
+            <div class="card" id="feature-noise">
+                <div class="card-icon green">🔇</div>
+                <h3>Noise Suppression</h3>
+                <p>
+                    Optional spectral gating noise reduction to handle noisy 
+                    environments. Toggle it on or off and compare spectrogram 
+                    results before and after.
+                </p>
+            </div>
+            <div class="card" id="feature-wake">
+                <div class="card-icon orange">👋</div>
+                <h3>Wake Word Detection</h3>
+                <p>
+                    Just say "Hey Cortana" to activate. Uses fuzzy keyword matching 
+                    for reliable detection without external API dependencies.
+                </p>
+            </div>
+        </section>
+
+        <!-- Registered Speakers -->
+        <section style="margin: 3rem 0;">
+            <div class="card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                    <h3>👥 Registered Speakers</h3>
+                    <a href="/register" class="btn btn-sm btn-primary" id="add-speaker-btn">+ Add Speaker</a>
+                </div>
+                <div id="speakers-list">
+                    {% if speakers %}
+                    <ul class="speaker-list">
+                        {% for speaker in speakers %}
+                        <li class="speaker-item">
+                            <div class="speaker-info">
+                                <div class="speaker-avatar">{{ speaker.name[0] | upper }}</div>
+                                <div>
+                                    <div class="speaker-name">{{ speaker.name }}</div>
+                                    <div class="speaker-email">
+                                        {% if speaker.email %}
+                                            {{ speaker.email }}
+                                            {% if speaker.calendar_linked %}
+                                                <span class="status-badge online"><span class="status-dot"></span> Calendar Linked</span>
+                                            {% else %}
+                                                <span class="status-badge pending"><span class="status-dot"></span> Calendar Not Linked</span>
+                                            {% endif %}
+                                        {% else %}
+                                            Voice only (no email)
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="status-badge online"><span class="status-dot"></span> Enrolled</span>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <div class="empty-state">
+                        <div class="icon">🎤</div>
+                        <h3>No speakers registered yet</h3>
+                        <p>Register your voice to get started. You'll need at least 2 speakers for the full demo.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <!-- How it Works -->
+        <section style="margin: 3rem 0 4rem;">
+            <div class="page-header">
+                <h1 style="font-size: 2rem;">How It Works</h1>
+                <p>The complete pipeline from voice input to action</p>
+            </div>
+            <div class="card-grid" style="grid-template-columns: repeat(5, 1fr);">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.75rem;">👋</div>
+                    <h3 style="font-size: 0.9rem;">1. Wake Word</h3>
+                    <p style="font-size: 0.75rem;">Say "Hey Cortana" to activate</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.75rem;">🔇</div>
+                    <h3 style="font-size: 0.9rem;">2. Noise Filter</h3>
+                    <p style="font-size: 0.75rem;">Optional spectral gating cleanup</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.75rem;">🧠</div>
+                    <h3 style="font-size: 0.9rem;">3. Identify</h3>
+                    <p style="font-size: 0.75rem;">4 algorithms identify the speaker</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.75rem;">📝</div>
+                    <h3 style="font-size: 0.9rem;">4. Transcribe</h3>
+                    <p style="font-size: 0.75rem;">Whisper converts speech to text</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.75rem;">📅</div>
+                    <h3 style="font-size: 0.9rem;">5. Act</h3>
+                    <p style="font-size: 0.75rem;">Create reminder on their calendar</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

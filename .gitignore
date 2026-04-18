@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.env/
+
+# Environment variables
+.env
+
+# Media / generated files
+*.wav
+*.png
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Secrets
+.env
+credentials.json
+*.json
+
+# Tokens
+models/tokens/
+
+# ML models
+*.ckpt
+*.pkl
+*.npy
+
+# Optional temp files
+tmp_*.py

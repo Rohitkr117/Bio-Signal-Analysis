@@ -1,0 +1,49 @@
+# Web Framework & Utils
+flask==3.1.0
+flask-socketio==5.5.1
+eventlet==0.39.1
+python-dotenv==1.0.1
+
+# Audio Processing
+librosa==0.10.2
+soundfile==0.13.1
+sounddevice==0.5.1
+PyAudio==0.2.14
+numpy==1.26.4
+scipy==1.14.1
+
+# Noise Suppression
+noisereduce==3.0.3
+
+# Speaker ID - Traditional ML
+scikit-learn==1.6.1
+joblib==1.4.2
+
+# Speaker ID - Deep Learning
+torch==2.5.1
+torchaudio==2.5.1
+speechbrain==1.0.2
+huggingface_hub<0.24.0
+resemblyzer==0.1.4
+
+# Speech-to-Text
+faster-whisper==1.1.0
+
+# Text-to-Speech
+pyttsx3==2.98
+
+# Natural Language Parsing
+dateparser==1.2.1
+rapidfuzz==3.11.0
+
+# Google Calendar API
+google-api-python-client==2.159.0
+google-auth-httplib2==0.2.0
+google-auth-oauthlib==1.2.1
+
+# Gemini LLM
+google-genai>=1.0.0
+
+# Visualization
+matplotlib==3.10.0
+seaborn==0.13.2

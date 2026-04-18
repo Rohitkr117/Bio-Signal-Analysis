@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Live Cortana assistant — speak to set reminders with automatic speaker identification.">
+    <title>Live Assistant — Cortana</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <a href="/" class="navbar-brand">
+        <span class="logo-circle">🎙</span>
+        Cortana
+    </a>
+    <ul class="navbar-nav">
+        <li><a href="/" id="nav-home">Home</a></li>
+        <li><a href="/register" id="nav-register">Register</a></li>
+        <li><a href="/assistant" class="active" id="nav-assistant">Assistant</a></li>
+        <li><a href="/analysis" id="nav-analysis">Analysis</a></li>
+    </ul>
+</nav>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        <div class="page-header">
+            <h1>🤖 Live Assistant</h1>
+            <p>Activate Cortana and speak to set reminders. Your voice will be identified automatically.</p>
+        </div>
+
+        <div class="assistant-panel">
+            <!-- Controls -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <button class="btn btn-primary btn-lg" id="assistant-toggle" onclick="toggleAssistant()">
+                        ▶ Start Assistant
+                    </button>
+                    
+                    <div class="toggle-wrapper">
+                        <label class="toggle">
+                            <input type="checkbox" id="noise-toggle" onchange="toggleNoiseSuppression(this)"
+                                   {{ 'checked' if noise_enabled else '' }}>
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span style="font-size: 0.875rem; color: var(--text-secondary);">Noise Suppression</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="assistant-status">
+                    <!-- Waveform -->
+                    <div class="waveform-bars idle" style="margin-bottom: 1.5rem;">
+                        <div class="waveform-bar"></div>
+                        <div class="waveform-bar"></div>
+                        <div class="waveform-bar"></div>
+                        <div class="waveform-bar"></div>
+                        <div class="waveform-bar"></div>
+                        <div class="waveform-bar"></div>
+                        <div class="waveform-bar"></div>
+                        <div class="waveform-bar"></div>
+                        <div class="waveform-bar"></div>
+                        <div class="waveform-bar"></div>
+                    </div>
+                    
+                    <div class="status-text" id="status-text">Idle</div>
+                    <div class="status-detail" id="status-detail">Click Start to activate Cortana</div>
+                </div>
+            </div>
+
+            <!-- Live Results (Speaker ID) -->
+            <div class="card" id="live-results" style="display: none; margin-bottom: 1.5rem;">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">📋 Activity Log</h3>
+                <div class="assistant-log" id="assistant-log">
+                    <div class="log-entry">
+                        <span class="log-time">--:--:--</span>
+                        <span class="log-msg">Ready. Click "Start Assistant" to begin listening.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registered Speakers Reference -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3 style="margin-bottom: 0.75rem;">👥 Registered Speakers</h3>
+                {% if speakers %}
+                <ul class="speaker-list">
+                    {% for speaker in speakers %}
+                    <li class="speaker-item">
+                        <div class="speaker-info">
+                            <div class="speaker-avatar">{{ speaker.name[0] | upper }}</div>
+                            <div>
+                                <div class="speaker-name">{{ speaker.name }}</div>
+                                <div class="speaker-email">
+                                    {% if speaker.email %}
+                                        {{ speaker.email }} — 
+                                        {% if speaker.calendar_linked %}
+                                            <span style="color: var(--accent-green);">📅 Calendar linked</span>
+                                        {% else %}
+                                            <span style="color: var(--accent-orange);">⚠ Calendar not linked</span>
+                                        {% endif %}
+                                    {% else %}
+                                        Voice only
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="empty-state" style="padding: 1.5rem;">
+                    <p>No speakers registered. <a href="/register">Register now</a> to use the assistant.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

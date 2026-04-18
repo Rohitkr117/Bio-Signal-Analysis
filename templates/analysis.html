@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comparative analysis of speaker identification algorithms — accuracy, timing, and confusion matrices.">
+    <title>Analysis — Cortana</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <a href="/" class="navbar-brand">
+        <span class="logo-circle">🎙</span>
+        Cortana
+    </a>
+    <ul class="navbar-nav">
+        <li><a href="/" id="nav-home">Home</a></li>
+        <li><a href="/register" id="nav-register">Register</a></li>
+        <li><a href="/assistant" id="nav-assistant">Assistant</a></li>
+        <li><a href="/analysis" class="active" id="nav-analysis">Analysis</a></li>
+    </ul>
+</nav>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        <div class="page-header">
+            <h1>📊 Comparative Analysis</h1>
+            <p>Side-by-side comparison of all 4 speaker identification algorithms</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stat-grid" id="analysis-stats">
+            <div class="stat-card">
+                <div class="stat-value">—</div>
+                <div class="stat-label">Total Identifications</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Algorithms</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">—</div>
+                <div class="stat-label">Avg Accuracy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">—</div>
+                <div class="stat-label">Avg Response Time</div>
+            </div>
+        </div>
+
+        <!-- Algorithm descriptions -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <h3 style="margin-bottom: 1rem;">🧠 Algorithms Used</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Type</th>
+                        <th>Features</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="algo-badge gmm">MFCC + GMM</span></td>
+                        <td>Traditional ML</td>
+                        <td>39-dim (13 MFCC + Δ + ΔΔ)</td>
+                        <td>Gaussian Mixture Model fitted per speaker on MFCC features. Uses log-likelihood scoring.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="algo-badge svm">MFCC + SVM</span></td>
+                        <td>Traditional ML</td>
+                        <td>78-dim (mean + std of MFCCs)</td>
+                        <td>Support Vector Machine with RBF kernel trained on utterance-level MFCC statistics.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="algo-badge ecapa">ECAPA-TDNN</span></td>
+                        <td>Deep Learning</td>
+                        <td>192-dim embedding</td>
+                        <td>State-of-the-art speaker encoder with attention. Pre-trained on VoxCeleb. Cosine similarity scoring.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="algo-badge dvector">d-vector (GE2E)</span></td>
+                        <td>Deep Learning</td>
+                        <td>256-dim embedding</td>
+                        <td>Google's generalized end-to-end loss approach. Pre-trained encoder with cosine similarity.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Charts -->
+        <div class="card-grid">
+            <div class="card">
+                <div class="chart-container">
+                    <div class="chart-title">Algorithm Agreement with Consensus (%)</div>
+                    <canvas id="accuracy-chart" height="250"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <div class="chart-container">
+                    <div class="chart-title">Average Processing Time (ms)</div>
+                    <canvas id="timing-chart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Identification History -->
+        <div class="card" style="margin: 1.5rem 0 3rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                <h3>📋 Identification History</h3>
+                <button class="btn btn-sm btn-secondary" onclick="loadAnalysis()">🔄 Refresh</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Identified Speaker</th>
+                            <th>Consensus</th>
+                            <th>Algorithm Scores</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                No identification history yet. Start the assistant to begin.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
